@@ -2,7 +2,7 @@
 
 - **Phạm vi đơn logic:** Chỉ phụ trách kiểm tra rào chắn bảo vệ nhánh chính và đẩy toàn bộ commit mới vừa tạo lên remote một cách an toàn trong 1 lần push mà không bao giờ ghi đè lịch sử.
 - **Đầu vào:** Tên nhánh hiện tại, trạng thái detached HEAD (nếu có), danh sách kết quả commit đã hoàn tất thành công (`1..N` kèm `short SHA`) và cờ bỏ qua push nếu người dùng yêu cầu chỉ commit ở local.
-- **Đầu ra:** Một trong bốn trạng thái `BỎ_QUA_THEO_YÊU_CẦU`, `CHẶN_NHÁNH_CHÍNH`, `ĐÃ_PUSH` (kèm remote/nhánh), hoặc `LỖI_PUSH` kèm nguyên nhân và hướng dẫn khắc phục an toàn.
+- **Đầu ra:** Một trong bốn trạng thái `BỎ_QUA_THEO_YÊU_CẦU`, `CHẶN_NHÁNH_CHÍNH`, `ĐÃ_PUSH` (kèm remote/nhánh, trạng thái thiết lập upstream mới và URL tạo PR/MR nếu remote trả về), hoặc `LỖI_PUSH` kèm nguyên nhân và hướng dẫn khắc phục an toàn.
 
 ## 1. Điều Kiện Tiên Quyết & Cờ Bỏ Qua Push
 

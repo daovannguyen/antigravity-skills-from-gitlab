@@ -4,7 +4,8 @@ description: >-
   Automates fast, safe Git commits and automatic pushes on the current branch using
   English Conventional Commits v1.0.0, with pre-stage secret/sensitive-file checks,
   automatic multi-commit atomic splitting when changes span unrelated concerns, strict
-  git hook respect, and a hard block against pushing directly to main or master. Use
+  git hook respect, a hard block against pushing directly to main or master, and
+  structured Vietnamese result reporting. Use
   when the user asks to "commit nhanh", "quick commit", "commit và push", "đẩy code
   nhanh", "tách commit", or commit current workspace changes. Do not use for interactive
   rebasing, cherry-picking, merge conflict resolution, history rewriting, or opening
@@ -13,7 +14,7 @@ description: >-
 
 # Quick Commit — Quy Trình Commit Nhanh & Push An Toàn
 
-`quick-commit` giúp gom thay đổi, kiểm tra an toàn, tự phân tích tách thành 1 hoặc nhiều commit nguyên tử theo thứ tự phụ thuộc, tạo commit message chuẩn **Conventional Commits v1.0.0 (tiếng Anh)**, chạy `git commit` và tự động `git push` lên nhánh hiện tại. Toàn bộ quy trình gồm **6 file rule nguyên tử** trong `./rules/`, thực thi tuần tự từ `01 → 06`.
+`quick-commit` giúp gom thay đổi, kiểm tra an toàn, tự phân tích tách thành 1 hoặc nhiều commit nguyên tử theo thứ tự phụ thuộc, tạo commit message chuẩn **Conventional Commits v1.0.0 (tiếng Anh)**, chạy `git commit`, tự động `git push` lên nhánh hiện tại và xuất báo cáo kết quả đầy đủ. Toàn bộ quy trình gồm **7 file rule nguyên tử** trong `./rules/`, thực thi tuần tự từ `01 → 07`.
 
 ## Rào Chắn Cứng (Hard Guardrails)
 
@@ -27,15 +28,15 @@ description: >-
 
 ## Nguyên Tắc Tự Động vs. Dừng Hỏi
 
-- **Tự động chạy thẳng (`01 → 06`) không cần hỏi xác nhận** khi:
+- **Tự động chạy thẳng (`01 → 07`) không cần hỏi xác nhận** khi:
   - Repository hợp lệ, tập thay đổi sạch secret/tệp nhạy cảm/tệp rác và thống nhất **1 mục đích duy nhất** (hoặc người dùng đã chủ động yêu cầu *"tự tách nhiều commit luôn"* ngay từ đầu).
   - Toàn bộ lệnh `git commit` thành công và vượt qua mọi git hook sẵn có.
 - **Dừng ngay và hỏi ngắn gọn** khi phát hiện rủi ro hoặc cần lựa chọn: không có thay đổi, đang ở trạng thái `merge`/`rebase`/`cherry-pick` dở dang, mâu thuẫn giữa phần đã stage chọn lọc tay với phần unstaged, nghi ngờ lộ secret/tệp nhạy cảm/tệp rác lớn, phát hiện thay đổi trộn lẫn ≥ 2 mục đích độc lập cần duyệt kế hoạch tách nhiều commit, lỗi git hook, hoặc lỗi `non-fast-forward` khi push.
-- **Tùy chọn bỏ qua push:** Nếu người dùng nói rõ chỉ commit ở local (ví dụ: *"chỉ commit"*, *"đừng push"*, *"no push"*), hoàn tất Bước 5 rồi dừng và bỏ qua Bước 6.
+- **Tùy chọn bỏ qua push:** Nếu người dùng nói rõ chỉ commit ở local (ví dụ: *"chỉ commit"*, *"đừng push"*, *"no push"*), hoàn tất Bước 5, bỏ qua Bước 6 và chuyển thẳng sang Bước 7 để xuất báo cáo.
 
 ---
 
-## Quy Trình Thực Thi Tuần Tự (`01 → 06`)
+## Quy Trình Thực Thi Tuần Tự (`01 → 07`)
 
 ### Bước 1: Khảo sát trạng thái Git & lập tập tệp ứng viên
 - Đọc và thực thi đầy đủ [Rule 1: Khảo Sát Trạng Thái Git](./rules/01-inspect-git-state.md).
@@ -61,16 +62,6 @@ description: >-
 - Đọc và thực thi đầy đủ [Rule 6: Tự Động Push An Toàn & Bảo Vệ Nhánh Chính](./rules/06-safe-auto-push.md).
 - **Đầu ra bàn giao:** Trạng thái `ĐÃ_PUSH`, `CHẶN_NHÁNH_CHÍNH`, `BỎ_QUA_THEO_YÊU_CẦU`, hoặc `LỖI_PUSH`.
 
----
-
-## Định Dạng Báo Cáo Hoàn Tất (Ngắn Gọn)
-
-Sau khi hoàn thành (hoặc dừng ở bước có rào chắn), báo cáo gọn cho người dùng theo mẫu sau:
-
-```text
-- Branch: <tên-nhánh>
-- Commits (<N>):
-  1. <short-sha-1> — <header-1> (<k1> file(s))
-  2. <short-sha-2> — <header-2> (<k2> file(s))
-- Push: <Đã push lên origin/<nhánh> | Đã chặn push thẳng vào main/master (các commit an toàn ở local) | Bỏ qua theo yêu cầu | Lỗi push: ...>
-```
+### Bước 7: Xuất báo cáo kết quả đầy đủ (Luôn chạy ở điểm kết thúc)
+- Đọc và thực thi đầy đủ [Rule 7: Báo Cáo Kết Quả Commit & Push](./rules/07-commit-report.md).
+- **Đầu ra bàn giao:** Bản báo cáo tiếng Việt đầy đủ (trạng thái chung, chi tiết từng commit + `short SHA` + thống kê tệp/`+A/-D` dòng, trạng thái bảo mật/hook/push và gợi ý bước tiếp theo nếu bị chặn hoặc dừng sớm).

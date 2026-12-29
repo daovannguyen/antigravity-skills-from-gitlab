@@ -2,7 +2,7 @@
 
 - **Phạm vi đơn logic:** Chỉ phụ trách cô lập đúng danh sách tệp của từng nhóm trong kế hoạch vào staging index và thực thi tuần tự các lệnh `git commit` an toàn trên đa hệ điều hành đồng thời tôn trọng git hook của repository.
 - **Đầu vào:** Kế hoạch commit có thứ tự `[Nhóm 1 .. Nhóm N]` kèm danh sách đường dẫn tệp an toàn của từng nhóm, thông tin trạng thái staged ban đầu, cờ `repo chưa có HEAD` (có/không) và danh sách `[Message 1 .. Message N]`.
-- **Đầu ra:** Danh sách kết quả các commit đã tạo (`short SHA`, nhánh, header, số tệp) và trạng thái tổng `THÀNH_CÔNG` hoặc `LỖI_HOOK` / `LỖI_COMMIT` kèm vị trí nhóm bị lỗi và nguyên nhân gốc.
+- **Đầu ra:** Danh sách kết quả các commit đã tạo (`short SHA`, nhánh, commit message đầy đủ, danh sách tệp kèm trạng thái, thống kê `+thêm/-xóa` dòng), trạng thái Git hook (`Vượt qua` / `Không có hook` / `Lỗi hook`) và trạng thái tổng `THÀNH_CÔNG` hoặc `LỖI_HOOK` / `LỖI_COMMIT` kèm vị trí nhóm bị lỗi và nguyên nhân gốc.
 
 ## 1. Cô Lập & Stage Tường Minh Theo Từng Nhóm (`1..N`)
 
@@ -58,6 +58,7 @@ Chọn cú pháp phù hợp với shell hiện hành và nội dung của `Messa
 
 ## 4. Xác Minh Sau Commit & Đầu Ra Bắt Buộc
 
-Sau mỗi `git commit` thành công (mã thoát `0`), ghi nhận mã hash rút gọn bằng `git rev-parse --short HEAD` và thống kê tệp bằng `git log -1 --stat --oneline`. Khi toàn bộ `1..N` hoàn tất, bàn giao cho Rule 6:
+Sau mỗi `git commit` thành công (mã thoát `0`), ghi nhận mã hash rút gọn bằng `git rev-parse --short HEAD` cùng danh sách tệp và thống kê dòng bằng `git show --shortstat --name-status --format="" HEAD`. Khi toàn bộ `1..N` hoàn tất, bàn giao cho Rule 6 và Rule 7:
 - `Trạng thái tổng`: `THÀNH_CÔNG` (hoặc `LỖI_HOOK` / `LỖI_COMMIT`).
-- `Danh sách commit đã tạo`: từng mục gồm `short SHA`, `tên nhánh`, `dòng header`, và `số lượng tệp thay đổi`.
+- `Trạng thái Git hook`: `Vượt qua`, `Không có hook`, hoặc `Lỗi hook`.
+- `Danh sách commit đã tạo`: từng mục gồm `short SHA`, `tên nhánh`, `commit message tiếng Anh`, `danh sách tệp (A/M/D/R)`, và `thống kê số tệp + dòng thêm/xóa`.

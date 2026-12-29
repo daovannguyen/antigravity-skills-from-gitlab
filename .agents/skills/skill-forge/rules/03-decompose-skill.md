@@ -1,7 +1,7 @@
-# Rule 2: Chia Nhỏ Skill (Skill Decomposition)
+# Rule 3: Chia Nhỏ Skill (Skill Decomposition)
 
 - **Phạm vi đơn logic:** Chỉ phụ trách đánh giá độ phức tạp của yêu cầu để quyết định cấp độ chia nhỏ skill và phân bổ nội dung vào đúng các lớp Progressive Disclosure.
-- **Đầu vào:** Mô tả chức năng cần tạo + tập rule/tài liệu đã sàng lọc (từ Rule 1 hoặc do người dùng cung cấp sẵn).
+- **Đầu vào:** Mô tả chức năng đã làm rõ + tập rule/tài liệu đã sàng lọc (từ Rule 2 hoặc do người dùng cung cấp sẵn).
 - **Đầu ra:** Bảng Phân Tách Skill (cấp độ kiến trúc + phân bổ nội dung vào từng lớp).
 
 ## 1. Ma Trận Quyết Định 4 Cấp Độ Chia Nhỏ

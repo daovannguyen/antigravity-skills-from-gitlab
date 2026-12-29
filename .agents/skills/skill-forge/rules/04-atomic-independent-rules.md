@@ -1,7 +1,7 @@
-# Rule 3: Độc Lập Logic & Đơn Logic Cho Từng Rule
+# Rule 4: Độc Lập Logic & Đơn Logic Cho Từng Rule
 
 - **Phạm vi đơn logic:** Chỉ phụ trách kiểm duyệt, tách gộp và sắp xếp thứ tự cho các file trong `rules/` sao cho mỗi rule đảm bảo đúng 2 tính chất: **Đơn logic (Atomic)** và **Độc lập logic (Self-Contained)**.
-- **Đầu vào:** Danh sách các nhóm rule dự kiến (từ Rule 2 hoặc từ một bộ rule hiện có cần tái cấu trúc).
+- **Đầu vào:** Danh sách các nhóm rule dự kiến (từ Rule 3 hoặc từ một bộ rule hiện có cần tái cấu trúc).
 - **Đầu ra:** Danh sách Rule Nguyên Tử đã được kiểm chuẩn hợp đồng `Đầu vào → Logic → Đầu ra` và sắp xếp theo thứ tự thực thi hợp lý.
 
 ## 1. Tiêu Chuẩn "Đơn Logic" (Single Logic / Atomic)

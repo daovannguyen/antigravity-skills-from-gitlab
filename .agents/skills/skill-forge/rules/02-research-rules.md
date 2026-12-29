@@ -1,7 +1,7 @@
-# Rule 1: Tìm Kiếm Rule & Tài Liệu Trên Internet & GitHub
+# Rule 2: Tìm Kiếm Rule & Tài Liệu Trên Internet & GitHub
 
 - **Phạm vi đơn logic:** Chỉ phụ trách tìm kiếm linh hoạt, sàng lọc và trích dẫn nguồn các rule hoặc tài liệu chuyên môn trên Internet và GitHub phục vụ cho skill mà người dùng muốn tạo.
-- **Đầu vào:** Mô tả mục tiêu/chức năng của skill người dùng muốn tạo và ngữ cảnh workspace đích (nếu có).
+- **Đầu vào:** Mô tả mục tiêu/chức năng đã được làm rõ (từ Rule 1 hoặc do người dùng cung cấp đầy đủ) và ngữ cảnh workspace đích (nếu có).
 - **Đầu ra:** Bảng Tổng Hợp Rule & Tài Liệu Đã Sàng Lọc (kèm URL nguồn và mức ưu tiên).
 
 ## 1. Hiểu Đúng Mục Tiêu Trước Khi Tìm

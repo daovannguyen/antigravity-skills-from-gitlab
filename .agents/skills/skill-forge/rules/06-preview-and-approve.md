@@ -1,7 +1,7 @@
-# Rule 5: Preview Đầy Đủ Cấu Trúc, Toàn Bộ Rule & Mọi File Kèm Nút Proceed
+# Rule 6: Preview Đầy Đủ Cấu Trúc, Toàn Bộ Rule & Mọi File Kèm Nút Proceed
 
 - **Phạm vi đơn logic:** Chỉ phụ trách đóng gói bản preview đầy đủ 100% thành Artifact có nút **Proceed (Đồng ý)** giống `/plan` và khóa tuyệt đối thao tác ghi đĩa cho tới khi người dùng phê duyệt.
-- **Đầu vào:** Sơ đồ cây thư mục hoàn chỉnh + bảng nguồn rule/tài liệu (Rule 1) + bảng kiểm chuẩn rule (Rule 3) + toàn bộ nội dung nguyên văn của mọi file dự kiến (Rule 4).
+- **Đầu vào:** Sơ đồ cây thư mục hoàn chỉnh + bảng nguồn rule/tài liệu (Rule 2) + bảng kiểm chuẩn rule (Rule 4) + toàn bộ nội dung nguyên văn của mọi file dự kiến (Rule 5).
 - **Đầu ra:** File Artifact `<Artifact Directory Path>/skill_preview.md` có nút **Proceed** và trạng thái chờ xác nhận của người dùng.
 
 ## 1. Rào Chắn Bắt Buộc (Hard Guardrails)

@@ -1,7 +1,7 @@
-# Rule 4: Quy Định Cấu Trúc Thư Mục & Chuẩn File Của Skill Cần Tạo
+# Rule 5: Quy Định Cấu Trúc Thư Mục & Chuẩn File Của Skill Cần Tạo
 
 - **Phạm vi đơn logic:** Chỉ phụ trách áp đặt chuẩn cấu trúc thư mục, quy ước đặt tên, ngôn ngữ, giới hạn kỹ thuật và định dạng liên kết tương đối cho toàn bộ các file của skill sắp tạo.
-- **Đầu vào:** Tên skill đề xuất + Bảng Phân Tách Skill (Rule 2) + Danh sách Rule Nguyên Tử đã sắp thứ tự (Rule 3).
+- **Đầu vào:** Tên skill đề xuất + Bảng Phân Tách Skill (Rule 3) + Danh sách Rule Nguyên Tử đã sắp thứ tự (Rule 4).
 - **Đầu ra:** Sơ đồ cây thư mục chuẩn Antigravity hoàn chỉnh và toàn bộ bản nháp file đạt chuẩn (giữ trong bộ nhớ, chưa ghi ra đĩa).
 
 ## 1. Vị Trí Lưu Trữ & Quy Tắc Quét Của Antigravity
@@ -29,7 +29,7 @@ Mọi skill mới áp dụng đúng khung thư mục chuẩn sau (các thư mụ
 ## 3. Quy Ước Đặt Tên Bắt Buộc
 
 1. **Tên thư mục skill (`<ten-skill>`):** Chữ thường, nối bằng gạch ngang (`kebab-case`), khớp `^[a-z0-9]+(-[a-z0-9]+)*$`, không dấu tiếng Việt, không khoảng trắng, không gạch dưới `_`, **trùng khớp 100%** với trường `name` trong `SKILL.md`.
-2. **File trong `rules/`:** Đánh số 2 chữ số theo đúng thứ tự từ Rule 3 nếu chạy tuần tự (`01-...`, `02-...`), dùng `kebab-case`, đuôi `.md`. Nếu áp dụng song song theo chủ đề thì dùng tên chủ đề `kebab-case.md`.
+2. **File trong `rules/`:** Đánh số 2 chữ số theo đúng thứ tự từ Rule 4 nếu chạy tuần tự (`01-...`, `02-...`), dùng `kebab-case`, đuôi `.md`. Nếu áp dụng song song theo chủ đề thì dùng tên chủ đề `kebab-case.md`.
 3. **File trong `references/`, `resources/` (nếu có):** Dùng `kebab-case` (ví dụ `api-spec.md`, `template.md`).
 4. **File trong `scripts/` (nếu có):** Dùng `snake_case.py` cho Python hoặc `kebab-case` cho shell/Node.
 
@@ -47,6 +47,6 @@ Mọi skill mới áp dụng đúng khung thư mục chuẩn sau (các thư mụ
 
 ## 5. Định Dạng Đầu Ra Bắt Buộc
 
-Bàn giao cho Rule 5:
+Bàn giao cho Rule 6:
 1. Sơ đồ cây thư mục đích đầy đủ (đã kiểm tra đúng khung chuẩn và quy ước đặt tên).
 2. Toàn bộ nội dung hoàn chỉnh 100% của từng file (`SKILL.md`, tất cả `rules/*.md`, và các file khác nếu có) giữ trong bộ nhớ.

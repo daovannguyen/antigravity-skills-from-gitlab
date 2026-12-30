@@ -38,9 +38,10 @@ Kể cả khi một tệp/thư mục khớp `.gitignore`, **bắt buộc loại 
 
 1. **Biến môi trường & bí mật:** `.env`, `.env.*`, `*.env`, `*secret*`, `*secrets*`, `*credential*`, `credentials*.json`, `service-account*.json`, `google-services.json`, `GoogleService-Info.plist`, `appsettings.Development.json`, `appsettings.Local.json`, `local.settings.json`, `local.properties`.
 2. **Khóa mã hóa & chứng chỉ:** `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, `*.crt`, `*.cer`, `id_rsa*`, `id_ed25519*`.
-3. **Cơ sở dữ liệu cục bộ & dữ liệu người dùng:** `*.sqlite`, `*.sqlite3`, `*.db` *(trừ `Thumbs.db`, `ehthumbs.db`, `thumbcache_*.db`, `iconcache_*.db` ở đúng vùng cache Windows)*, `*.mdb`, `*.accdb`, `*.mdf`, `*.ldf`, `*.bak`.
+3. **Cơ sở dữ liệu cục bộ & dữ liệu người dùng:** `*.sqlite`, `*.sqlite3`, `*.db`, `*.mdb`, `*.accdb`, `*.mdf`, `*.ldf`, `*.bak`.
+   - *Ngoại lệ định danh rõ:* (a) `Thumbs.db`, `ehthumbs.db`, `thumbcache_*.db`, `iconcache_*.db` ở đúng vùng rác/cache Windows; (b) các tệp `.db` cache nội bộ do Unity tự sinh bên trong chính thư mục tái tạo `Library/` (như `Library\ShaderCache.db`, `Library\Search\propertyDatabase.db`) khi đang xử lý mục `Library/` thuộc `GIT_REGENERABLE`. Mọi tệp `.db`/`.sqlite*` nằm ngoài nhánh `Library/` hoặc nằm trong thư mục dự án con Mức Vàng chưa xác định vẫn bị **chặn cứng**.
 4. **Cấu hình IDE cá nhân & giấy phép:** `.vscode/`, `.idea/`, `*.suo`, `*.user`, `*.lic`, `*.license`.
-5. **Kiểm tra lồng sâu với thư mục ignored Mức Vàng:** Nếu một thư mục ignored không nằm trong danh sách thư mục tái tạo được chuẩn (ví dụ thư mục `local/`, `config/`, `data/`), kiểm tra nhanh bên trong xem có chứa tệp nhạy cảm thuộc 4 nhóm trên không; nếu có → **chặn cả thư mục hoặc loại riêng các tệp nhạy cảm đó**.
+5. **Kiểm tra lồng sâu với thư mục ignored Mức Vàng:** Nếu một thư mục ignored không nằm trong danh sách thư mục tái tạo được chuẩn (ví dụ thư mục `local/`, `config/`, `data/`, hoặc thư mục dự án con không có `.git` riêng), kiểm tra nhanh bên trong xem có chứa tệp nhạy cảm thuộc 4 nhóm trên không; nếu có → **chặn cả thư mục hoặc loại riêng các tệp nhạy cảm đó**.
 
 ## 5. Cấm Quét Xóa Mù Theo Đuôi Tệp Toàn Ổ
 

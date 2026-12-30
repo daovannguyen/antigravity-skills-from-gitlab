@@ -1,0 +1,22 @@
+# Python virtual environment & bytecode cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Downloaded audio output & user data
+output/
+downloads/
+links.txt
+*.mp3
+*.m4a
+*.webm
+*.part
+*.ytdl
+
+# Logs, temporary & OS files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

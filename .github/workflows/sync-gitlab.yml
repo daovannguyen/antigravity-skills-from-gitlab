@@ -1,0 +1,92 @@
+name: Sync from GitLab
+
+on:
+  schedule:
+    # Tự động đồng bộ mỗi 30 phút
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Nhánh cần đồng bộ từ GitLab sang GitHub'
+        required: false
+        default: 'main'
+        type: string
+      sync_all_branches:
+        description: 'Đồng bộ thêm tất cả các nhánh khác (ngoài main)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-gitlab
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.branch || 'main' }}
+
+      - name: Sync latest commits from GitLab
+        env:
+          GITLAB_REPO_URL: ${{ secrets.GITLAB_REPO_URL || vars.GITLAB_REPO_URL }}
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          TARGET_BRANCH: ${{ inputs.branch || 'main' }}
+          SYNC_ALL_BRANCHES: ${{ inputs.sync_all_branches || false }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${GITLAB_REPO_URL}" ]; then
+            echo "::error::Chưa cấu hình GITLAB_REPO_URL. Hãy vào Settings -> Secrets and variables -> Actions để thêm GITLAB_REPO_URL (ví dụ: https://gitlab.com/username/repo.git)."
+            exit 1
+          fi
+
+          # Chuẩn hóa URL (loại bỏ khoảng trắng và tiền tố https:// để gắn token an toàn nếu có)
+          CLEAN_URL="$(echo "${GITLAB_REPO_URL}" | xargs)"
+          STRIPPED_URL="${CLEAN_URL#https://}"
+          STRIPPED_URL="${STRIPPED_URL#http://}"
+
+          if [ -n "${GITLAB_TOKEN}" ]; then
+            AUTH_URL="https://oauth2:${GITLAB_TOKEN}@${STRIPPED_URL}"
+          else
+            AUTH_URL="${CLEAN_URL}"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Thêm remote tạm và luôn dọn sạch khi kết thúc
+          trap 'git remote remove gitlab 2>/dev/null || true' EXIT
+          git remote add gitlab "${AUTH_URL}"
+
+          echo "Fetching branch '${TARGET_BRANCH}' from GitLab..."
+          git fetch gitlab "${TARGET_BRANCH}"
+
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "Nhánh '${TARGET_BRANCH}' đã có đầy đủ commit mới nhất từ GitLab."
+          else
+            echo "Phát hiện commit mới trên GitLab. Đang merge vào '${TARGET_BRANCH}' (ưu tiên thay đổi từ GitLab)..."
+            git merge --no-edit --allow-unrelated-histories -X theirs FETCH_HEAD -m "chore(sync): sync latest changes from GitLab (${TARGET_BRANCH})"
+            git push origin "HEAD:${TARGET_BRANCH}"
+            echo "Đã đồng bộ thành công nhánh '${TARGET_BRANCH}' lên GitHub."
+          fi
+
+          if [ "${SYNC_ALL_BRANCHES}" = "true" ]; then
+            echo "Fetching all branches from GitLab..."
+            git fetch gitlab '+refs/heads/*:refs/remotes/gitlab/*'
+            for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/gitlab/); do
+              branch="${ref#gitlab/}"
+              if [ "${branch}" = "${TARGET_BRANCH}" ] || [ "${branch}" = "HEAD" ]; then
+                continue
+              fi
+              echo "Syncing branch '${branch}'..."
+              git push --force origin "refs/remotes/gitlab/${branch}:refs/heads/${branch}"
+            done
+          fi

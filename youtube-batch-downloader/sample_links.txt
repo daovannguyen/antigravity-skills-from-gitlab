@@ -1,0 +1,3 @@
+# Mỗi dòng là 1 link YouTube (dòng trống và dòng bắt đầu bằng # sẽ tự động được bỏ qua)
+https://youtu.be/i7fQpELMZq4?si=jPyvGoUV_lsSsNbo
+https://youtu.be/TlNPhTyWMqk?si=cBLOR1Js0TfEYuKO

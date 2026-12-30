@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Always 2x Video (TikTok, YouTube, Facebook)",
+  "version": "1.0.0",
+  "description": "Tự động phát tốc độ 2x cho mọi video (trừ livestream) trên TikTok, YouTube và Facebook với nút bật/tắt 1 chạm.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Always 2x Video — Bấm để bật/tắt (2x / 1x)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tiktok.com/*",
+        "https://*.youtube.com/*",
+        "https://*.facebook.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
